@@ -1,0 +1,26 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "header/Module": ["apps/header/src/remote-entry.ts"],
+      "main/Module": ["apps/main/src/remote-entry.ts"],
+      "sidebar/Module": ["apps/sidebar/src/remote-entry.ts"],
+      "products/Module": ["apps/products/src/remote-entry.ts"],
+      "companies/Module": ["apps/companies/src/remote-entry.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

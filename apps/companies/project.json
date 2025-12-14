@@ -1,0 +1,95 @@
+{
+  "name": "companies",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/companies/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "compiler": "babel",
+        "outputPath": "dist/apps/companies",
+        "index": "apps/companies/src/index.html",
+        "baseHref": "/",
+        "main": "apps/companies/src/main.ts",
+        "tsConfig": "apps/companies/tsconfig.app.json",
+        "assets": [
+          "apps/companies/src/favicon.ico",
+          "apps/companies/src/assets"
+        ],
+        "styles": ["apps/companies/src/styles.css"],
+        "scripts": [],
+        "webpackConfig": "apps/companies/webpack.config.ts"
+      },
+      "configurations": {
+        "development": {
+          "extractLicenses": false,
+          "optimization": false,
+          "sourceMap": true,
+          "vendorChunk": true
+        },
+        "production": {
+          "fileReplacements": [
+            {
+              "replace": "apps/companies/src/environments/environment.ts",
+              "with": "apps/companies/src/environments/environment.prod.ts"
+            }
+          ],
+          "optimization": true,
+          "outputHashing": "all",
+          "sourceMap": false,
+          "namedChunks": false,
+          "extractLicenses": true,
+          "vendorChunk": false,
+          "webpackConfig": "apps/companies/webpack.config.prod.ts"
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/react:module-federation-dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "companies:build",
+        "hmr": true,
+        "port": 4205
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "companies:build:development"
+        },
+        "production": {
+          "buildTarget": "companies:build:production",
+          "hmr": false
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "serve-static": {
+      "executor": "@nx/react:module-federation-static-server",
+      "defaultConfiguration": "production",
+      "options": {
+        "serveTarget": "companies:serve"
+      },
+      "configurations": {
+        "development": {
+          "serveTarget": "companies:serve:development"
+        },
+        "production": {
+          "serveTarget": "companies:serve:production"
+        }
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "apps/companies/jest.config.cts"
+      }
+    }
+  }
+}

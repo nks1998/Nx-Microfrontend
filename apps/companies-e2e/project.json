@@ -1,0 +1,29 @@
+{
+  "name": "companies-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/companies-e2e/src",
+  "tags": [],
+  "implicitDependencies": ["companies"],
+  "targets": {
+    "e2e": {
+      "executor": "@nx/cypress:cypress",
+      "options": {
+        "cypressConfig": "apps/companies-e2e/cypress.config.ts",
+        "testingType": "e2e",
+        "devServerTarget": "companies:serve"
+      },
+      "configurations": {
+        "production": {
+          "devServerTarget": "companies:serve:production"
+        },
+        "ci": {
+          "devServerTarget": "companies:serve-static"
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}
